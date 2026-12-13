@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Build output (tools/build_exe.py)
+build/
+dist/
+
+# Tests
+.pytest_cache/

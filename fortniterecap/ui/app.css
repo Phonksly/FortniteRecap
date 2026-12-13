@@ -1,0 +1,369 @@
+/* FortniteRecap window: player list (left, 460 px) and matches sidebar (right, 272 px). Dark only. */
+
+@font-face {
+  font-family: Geist;
+  src: url("fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --bg: #0A0A0A;
+  --side-bg: #0F0F0F;
+  --hairline: #FFFFFF14;
+  --text: #FAFAFA;
+  --text-muted: #A3A3A3;
+  --text-kills: #8F8F8F;
+  --text-unknown: #8A8A8A;
+  --text-day: #737373;
+  --text-faint: #5E5E5E;
+  --pill-text: #D4D4D4;
+  --pill-border: #FFFFFF1F;
+  --pill-bg: #FFFFFF0D;
+  --row-bg: linear-gradient(180deg, #1A1A1A 0%, #151515 100%);
+  --row-shadow: inset 0 1px 0 #FFFFFF0A, 0 6px 16px -12px #000000;
+  --skin-bg: linear-gradient(145deg, #303030, #1F1F1F);
+  --skin-shadow: inset 0 1px 0 #FFFFFF14, 0 1px 3px #00000080;
+  --silhouette: #FFFFFF17;
+  /* "Eliminated you": red at 8% x (1 - x)^2, stops spaced by equal opacity steps. */
+  --eliminator-fade: linear-gradient(90deg, rgba(239, 68, 68, 0.0800) 0.00%, rgba(239, 68, 68, 0.0750) 3.18%,
+    rgba(239, 68, 68, 0.0700) 6.46%, rgba(239, 68, 68, 0.0650) 9.86%, rgba(239, 68, 68, 0.0600) 13.40%,
+    rgba(239, 68, 68, 0.0550) 17.08%, rgba(239, 68, 68, 0.0500) 20.94%, rgba(239, 68, 68, 0.0450) 25.00%,
+    rgba(239, 68, 68, 0.0400) 29.29%, rgba(239, 68, 68, 0.0350) 33.86%, rgba(239, 68, 68, 0.0300) 38.76%,
+    rgba(239, 68, 68, 0.0250) 44.10%, rgba(239, 68, 68, 0.0200) 50.00%, rgba(239, 68, 68, 0.0150) 56.70%,
+    rgba(239, 68, 68, 0.0100) 64.64%, rgba(239, 68, 68, 0.0050) 75.00%, rgba(239, 68, 68, 0.0000) 100.00%);
+  --eliminator-tint: linear-gradient(rgba(239, 68, 68, 0.12), rgba(239, 68, 68, 0.12));
+  --tile-bg: linear-gradient(145deg, #2A2A2A, #1C1C1C);
+  --tile-shadow: inset 0 1px 0 #FFFFFF12;
+  --tile-open-bg: linear-gradient(145deg, #3A3A3A, #2A2A2A);
+  --tile-open-shadow: inset 0 1px 0 #FFFFFF1F, 0 0 0 1px #FFFFFF14;
+  --gold: #FCD34D;
+  --gold-bg: linear-gradient(145deg, #4A3A12, #2A200A);
+  --gold-shadow: inset 0 1px 0 #FCD34D33, 0 0 0 1px #FCD34D2E;
+  --creative: #A3A3A3;
+  --item-hover: #FFFFFF0A;
+  --item-open: #FFFFFF0B;
+  --item-open-border: #FFFFFF0F;
+  --icon: #D4D4D4;
+  --act: #A3A3A3;
+  --act-hover: #FFFFFF14;
+  --loop-glow: radial-gradient(circle at 50% 50%, #5B4FC41F 0%, #5B4FC400 70%);
+  --step-ring: #FFFFFF24;
+  --step-line: #FFFFFF1F;
+  --skeleton: linear-gradient(90deg, #FFFFFF0A 25%, #FFFFFF17 50%, #FFFFFF0A 75%);
+  --scroll-thumb: #FFFFFF1F;
+  --scroll-thumb-hover: #FFFFFF33;
+  --fade: 100ms ease;
+  color-scheme: dark;
+}
+
+html { background: var(--bg); }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: Geist, "Segoe UI", sans-serif;
+  color: var(--text);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+img, svg { -webkit-user-drag: none; }
+[hidden] { display: none !important; }
+
+/* Nothing shows until the first render: only the dark page background. */
+#app { display: flex; width: 732px; height: 100%; visibility: hidden; }
+body.ready #app { visibility: visible; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-thumb-hover); }
+
+/* ---- Left side ---- */
+
+.left {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 460px;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--bg);
+}
+.left > * { flex: none; }
+/* The author's line: the last thing in the scrolling list, at the bottom of the side when the list is shorter. */
+.credit {
+  margin-top: auto;
+  padding: 0 0 10px 12px;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-faint);
+  opacity: 0.5;
+  pointer-events: none;
+}
+/* Content widths are fixed and leave the 8 px scrollbar its place inside the right padding, so a list that scrolls
+   keeps every row, pill and kills column where it is without a scrollbar. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+  width: 452px;
+  padding: 18px 12px 18px 20px;
+}
+.sec { display: flex; flex-direction: column; gap: 5px; }
+.sec.empty { display: none; }
+.label { margin-bottom: 4px; font-size: 12px; font-weight: 500; color: var(--text-muted); }
+
+/* A player row: 53 px high. Its name is as large as a match name in the sidebar (13 px); the picture, pill, buttons
+   and spaces are in proportion to it. */
+.row {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 53px;
+  box-sizing: border-box;
+  padding: 0 8px 0 8px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--row-bg);
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  box-shadow: var(--row-shadow);
+  transition: filter var(--fade);
+}
+.row.eliminator { background: var(--eliminator-fade), var(--row-bg); background-origin: border-box; background-repeat: no-repeat; }
+.row.link { cursor: pointer; }
+.row.link:hover { filter: brightness(1.18); }
+
+.skin {
+  position: relative;
+  flex: none;
+  width: 39px;
+  height: 39px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--skin-bg);
+  box-shadow: var(--skin-shadow);
+}
+.row.eliminator .skin { background: var(--eliminator-tint), var(--skin-bg); }
+.skin img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.skin .ph { position: absolute; inset: 0; width: 39px; height: 39px; color: var(--silhouette); }
+.skin.has-pic .ph, .skin:not(.has-pic) img { display: none; }
+.row.bot .skin img, .row.bot .skin .ph { filter: grayscale(1); opacity: .55; }
+
+.name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.name .nm { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.row.unknown .name { color: var(--text-unknown); }
+.row.bot .name { color: var(--text-day); }
+
+/* The buttons, shown on hover: copy 6 px after the name (a long name is cut before it), the tracker right after copy
+   (the space around the icons keeps them apart). Both keep their place while hidden, so names and pills never move.
+   A bot has none. */
+.act {
+  flex: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: var(--act);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--fade), background-color var(--fade), color var(--fade);
+}
+.act.copy, .row:not(.copyable) .act.go { margin-left: 6px; }  /* without a copy button the tracker takes its place */
+.row.copyable .act.copy, .row.link .act.go { display: flex; }
+.row:hover .act, .row.copied .act.copy { opacity: 1; }
+.act:hover { background-color: var(--act-hover); color: var(--text); }
+.act.copy svg:last-child, .row.copied .act.copy svg:first-child { display: none; }  /* copy, then check */
+.row.copied .act.copy svg:last-child { display: block; }
+
+.badge {
+  flex: none;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0 5px;
+  border: 1px solid var(--pill-border);
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  white-space: nowrap;
+}
+
+.noelims { width: 420px; margin: calc(22vh + 18px) 0 0 20px; text-align: center; font-size: 13px; color: var(--text-muted); }
+
+/* Skeletons: the shimmer runs only while they exist. */
+.sk {
+  flex: none;
+  border-radius: 6px;
+  background: var(--skeleton);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s steps(42) infinite;  /* 30 repaints a second: soft enough, and cheap */
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Centred blocks: "Start a match", "Match in progress", "Couldn't read this match". */
+.msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 270px;
+  margin: calc(22vh + 18px) 0 18px 95px;  /* centred on the 460 px side: 95 + 135 = 230 */
+}
+.msg .ic {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  background: var(--skin-bg);
+  box-shadow: var(--skin-shadow);
+  color: var(--icon);
+}
+/* The loop picture fills the tile; its view (app.js) draws the loop 36 px wide in the middle. */
+.msg .ic.loop { overflow: hidden; background: var(--loop-glow), var(--skin-bg); }
+.msg .ic.loop img { display: block; width: 54px; height: 54px; }
+.msg .t {
+  align-self: stretch;
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.msg .line {
+  align-self: center;
+  margin-top: -6px;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.msg .steps { align-self: center; display: flex; flex-direction: column; margin-top: 6px; }
+.msg .li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.msg .li + .li::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: -11px;
+  width: 1px;
+  height: 20px;
+  background: var(--step-line);
+}
+.msg .n {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid var(--step-ring);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* ---- Sidebar ---- */
+
+.side {
+  flex: none;
+  width: 272px;
+  height: 100%;
+  box-sizing: border-box;
+  padding-bottom: 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-left: 1px solid var(--hairline);
+  background: var(--side-bg);
+  white-space: nowrap;
+}
+.day, .nomatch { padding: 12px 18px 4px; font-size: 12px; font-weight: 500; color: var(--text-day); }
+.nomatch { font-weight: 400; color: var(--text-faint); }
+
+.it {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 255px;  /* 271 px inside the hairline, 8 px each side; the right 8 px hold the scrollbar */
+  margin: 0 0 0 8px;
+  padding: 7px 10px 7px 7px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: background var(--fade);
+}
+.it[data-kind="match"], .it[data-kind="playing"]:not(.on) { cursor: pointer; }
+.it[data-kind="match"]:hover, .it[data-kind="playing"]:hover { background: var(--item-hover); }
+.it.on, .it.on:hover { background: var(--item-open); border-color: var(--item-open-border); }
+
+.tile {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--tile-bg);
+  box-shadow: var(--tile-shadow);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.it.on .tile { background: var(--tile-open-bg); box-shadow: var(--tile-open-shadow); }
+.tile.t-win, .it.on .tile.t-win { color: var(--gold); background: var(--gold-bg); box-shadow: var(--gold-shadow); }
+.tile.t-none, .tile.t-unreadable { color: var(--text-day); }
+.tile.t-creative { color: var(--creative); }
+
+.txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.txt .nm { overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-weight: 500; color: var(--text); }
+.txt .c { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-faint); }
+.k { flex: none; width: 30px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.k .pt { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-kills); }
+.k .hd { font-size: 10px; color: var(--text-faint); }
+
+.it .skt { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+/* The item of the match being played: the loop in its tile, as in the big tile; "Match in progress" muted, as it is
+   no match yet; no kills. While it shows on the left, the item looks open and a click does nothing. */
+.tile.loop { overflow: hidden; background: var(--loop-glow), var(--tile-bg); }
+.it.on .tile.loop { background: var(--loop-glow), var(--tile-open-bg); }
+.tile.loop img { display: block; width: 38px; height: 38px; }
+.it[data-kind="playing"] .txt .nm { color: var(--text-muted); }

@@ -1,0 +1,175 @@
+{
+ "left": {
+  "kind": "match",
+  "eliminatedBy": [
+   {
+    "name": "TheLongestDisplayNameEverSeenInBR",
+    "anonymousLabel": "Anonymous[1271]",
+    "bot": false,
+    "epicId": "d6ba2b0aee0ca923732881584d8c4fa2",
+    "skin": "skin_circle",
+    "skinUrl": "../../tests/fixtures/skins/skin_circle.png"
+   }
+  ],
+  "eliminated": [
+   {
+    "name": "averyveryverylongplayername_with_a_suffix_that_goes_on_and_on",
+    "anonymousLabel": null,
+    "bot": false,
+    "epicId": "815d2802827283e0ad84173581569969",
+    "skin": "skin_triangle",
+    "skinUrl": "../../tests/fixtures/skins/skin_triangle.png"
+   },
+   {
+    "name": "Long Name With Spaces And More Words Than Any Row Can Hold",
+    "anonymousLabel": "Anonymous[9999]",
+    "bot": false,
+    "epicId": "e58b081006f7e3dfc967a64cb14028d5",
+    "skin": null,
+    "skinUrl": null
+   },
+   {
+    "name": "Captain Of The Extremely Long Bot Names Of The Far North",
+    "anonymousLabel": null,
+    "bot": true,
+    "epicId": null,
+    "skin": "skin_square",
+    "skinUrl": "../../tests/fixtures/skins/skin_square.png"
+   }
+  ]
+ },
+ "sidebar": [
+  {
+   "kind": "day",
+   "label": "Today"
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-21.40.12.replay",
+   "open": true,
+   "tile": "place",
+   "place": 13,
+   "name": "Ranked BR ZB Solo",
+   "time": "18 min ago",
+   "kills": 5
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-21.55.00.replay",
+   "open": false,
+   "tile": "creative",
+   "place": null,
+   "name": "The Ultimate Mega Box Fight Practice Map For Everyone",
+   "time": "5 sec ago",
+   "kills": 12
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-21.50.00.replay",
+   "open": false,
+   "tile": "place",
+   "place": 100,
+   "name": "Tournament Ranked Reload ZB Squad FP",
+   "time": "9 min ago",
+   "kills": 112
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-21.18.40.replay",
+   "open": false,
+   "tile": "creative",
+   "place": null,
+   "name": "Box Fight Arena",
+   "time": "36 min ago",
+   "kills": 24
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-20.31.02.replay",
+   "open": false,
+   "tile": "creative",
+   "place": null,
+   "name": "Zone Wars Practice",
+   "time": "1 hour ago",
+   "kills": 6
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-19.52.55.replay",
+   "open": false,
+   "tile": "place",
+   "place": 27,
+   "name": "BR ZB Solo",
+   "time": "2 hours ago",
+   "kills": 3
+  },
+  {
+   "kind": "day",
+   "label": "Yesterday"
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.11-22.51.10.replay",
+   "open": false,
+   "tile": "win",
+   "place": 1,
+   "name": "BR ZB Duo",
+   "time": "11:15 PM",
+   "kills": 11
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.11-22.30.44.replay",
+   "open": false,
+   "tile": "creative",
+   "place": null,
+   "name": "Red vs Blue 4v4",
+   "time": "10:58 PM",
+   "kills": 10
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.11-22.02.19.replay",
+   "open": false,
+   "tile": "win",
+   "place": 1,
+   "name": "BR ZB Squad",
+   "time": "10:31 PM",
+   "kills": 16
+  },
+  {
+   "kind": "day",
+   "label": "Dec 9"
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.09-19.21.07.replay",
+   "open": false,
+   "tile": "place",
+   "place": 4,
+   "name": "Ranked Reload ZB Duo",
+   "time": "7:45 PM",
+   "kills": 8
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.09-19.08.33.replay",
+   "open": false,
+   "tile": "place",
+   "place": 11,
+   "name": "Ranked Reload ZB Duo",
+   "time": "7:31 PM",
+   "kills": 3
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.09-18.57.01.replay",
+   "open": false,
+   "tile": "place",
+   "place": 7,
+   "name": "Ranked Reload ZB Duo",
+   "time": "7:20 PM",
+   "kills": 1
+  }
+ ]
+}

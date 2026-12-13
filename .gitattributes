@@ -1,0 +1,7 @@
+# Text files are stored with LF and checked out with the PC's own line endings.
+* text=auto
+
+# Binary files: never change their bytes.
+*.woff2 binary
+*.png binary
+*.ico binary

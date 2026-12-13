@@ -1,0 +1,129 @@
+{
+ "left": {
+  "kind": "unreadable"
+ },
+ "sidebar": [
+  {
+   "kind": "day",
+   "label": "Today"
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-21.58.20.replay",
+   "open": true,
+   "tile": "unreadable",
+   "place": null,
+   "name": "Unreadable match",
+   "time": "1 min ago",
+   "kills": null
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-21.40.12.replay",
+   "open": false,
+   "tile": "place",
+   "place": 13,
+   "name": "Ranked BR ZB Solo",
+   "time": "18 min ago",
+   "kills": 5
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-21.18.40.replay",
+   "open": false,
+   "tile": "creative",
+   "place": null,
+   "name": "Box Fight Arena",
+   "time": "36 min ago",
+   "kills": 24
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-20.31.02.replay",
+   "open": false,
+   "tile": "creative",
+   "place": null,
+   "name": "Zone Wars Practice",
+   "time": "1 hour ago",
+   "kills": 6
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-19.52.55.replay",
+   "open": false,
+   "tile": "place",
+   "place": 27,
+   "name": "BR ZB Solo",
+   "time": "2 hours ago",
+   "kills": 3
+  },
+  {
+   "kind": "day",
+   "label": "Yesterday"
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.11-22.51.10.replay",
+   "open": false,
+   "tile": "win",
+   "place": 1,
+   "name": "BR ZB Duo",
+   "time": "11:15 PM",
+   "kills": 11
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.11-22.30.44.replay",
+   "open": false,
+   "tile": "creative",
+   "place": null,
+   "name": "Red vs Blue 4v4",
+   "time": "10:58 PM",
+   "kills": 10
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.11-22.02.19.replay",
+   "open": false,
+   "tile": "win",
+   "place": 1,
+   "name": "BR ZB Squad",
+   "time": "10:31 PM",
+   "kills": 16
+  },
+  {
+   "kind": "day",
+   "label": "Dec 9"
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.09-19.21.07.replay",
+   "open": false,
+   "tile": "place",
+   "place": 4,
+   "name": "Ranked Reload ZB Duo",
+   "time": "7:45 PM",
+   "kills": 8
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.09-19.08.33.replay",
+   "open": false,
+   "tile": "place",
+   "place": 11,
+   "name": "Ranked Reload ZB Duo",
+   "time": "7:31 PM",
+   "kills": 3
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.09-18.57.01.replay",
+   "open": false,
+   "tile": "place",
+   "place": 7,
+   "name": "Ranked Reload ZB Duo",
+   "time": "7:20 PM",
+   "kills": 1
+  }
+ ]
+}

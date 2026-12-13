@@ -1,0 +1,235 @@
+{
+ "left": {
+  "kind": "match",
+  "eliminatedBy": [
+   {
+    "name": "Pixel Warden",
+    "anonymousLabel": "Anonymous[271]",
+    "bot": false,
+    "epicId": "a4c123b1612dd272d1371c17149d4395",
+    "skin": "skin_circle",
+    "skinUrl": "../../tests/fixtures/skins/skin_circle.png"
+   },
+   {
+    "name": "lumen.fox",
+    "anonymousLabel": null,
+    "bot": false,
+    "epicId": "36b3216fdaeeb975729fae923d5a4fd1",
+    "skin": null,
+    "skinUrl": null
+   }
+  ],
+  "eliminated": [
+   {
+    "name": "Orbit Lane",
+    "anonymousLabel": null,
+    "bot": false,
+    "epicId": "2aabfe228f219e9cb0eb53f16947ccf2",
+    "skin": "skin_triangle",
+    "skinUrl": "../../tests/fixtures/skins/skin_triangle.png"
+   },
+   {
+    "name": "quietstorm",
+    "anonymousLabel": "Anonymous[304]",
+    "bot": false,
+    "epicId": "5ec84d8dbc74254770f58904dba41ecc",
+    "skin": "skin_square",
+    "skinUrl": "../../tests/fixtures/skins/skin_square.png"
+   },
+   {
+    "name": "Cpl. Frost",
+    "anonymousLabel": null,
+    "bot": true,
+    "epicId": null,
+    "skin": "skin_diamond",
+    "skinUrl": "../../tests/fixtures/skins/skin_diamond.png"
+   },
+   {
+    "name": null,
+    "anonymousLabel": null,
+    "bot": true,
+    "epicId": null,
+    "skin": null,
+    "skinUrl": null
+   },
+   {
+    "name": null,
+    "anonymousLabel": null,
+    "bot": false,
+    "epicId": "cc3fc1626e53a13043b026c48bbf33fe",
+    "skin": null,
+    "skinUrl": null
+   },
+   {
+    "name": "NoIdPlayer",
+    "anonymousLabel": null,
+    "bot": false,
+    "epicId": null,
+    "skin": "skin_circle",
+    "skinUrl": "../../tests/fixtures/skins/skin_circle.png"
+   },
+   {
+    "name": "Hollow Peak",
+    "anonymousLabel": null,
+    "bot": false,
+    "epicId": "ff9243a8f506b40928b5b7a767c76fb0",
+    "skin": "skin_square",
+    "skinUrl": "../../tests/fixtures/skins/skin_square.png"
+   },
+   {
+    "name": "tinker_bolt",
+    "anonymousLabel": "Anonymous[88]",
+    "bot": false,
+    "epicId": "08f86bebb2737f6a6f0fb23c6f5da2ce",
+    "skin": null,
+    "skinUrl": null
+   },
+   {
+    "name": "Mossy Lantern",
+    "anonymousLabel": null,
+    "bot": false,
+    "epicId": "c255404e4fb440034d6608697a8d41be",
+    "skin": "skin_triangle",
+    "skinUrl": "../../tests/fixtures/skins/skin_triangle.png"
+   },
+   {
+    "name": "Glint",
+    "anonymousLabel": null,
+    "bot": false,
+    "epicId": "d440e50454f31af3176813e02ea68ef7",
+    "skin": "skin_diamond",
+    "skinUrl": "../../tests/fixtures/skins/skin_diamond.png"
+   },
+   {
+    "name": "Cpl. Ember",
+    "anonymousLabel": null,
+    "bot": true,
+    "epicId": null,
+    "skin": "skin_circle",
+    "skinUrl": "../../tests/fixtures/skins/skin_circle.png"
+   },
+   {
+    "name": "Velvet Arc",
+    "anonymousLabel": "Anonymous[1203]",
+    "bot": false,
+    "epicId": "86e4d3cea27d26934b484e73cf575dca",
+    "skin": "skin_square",
+    "skinUrl": "../../tests/fixtures/skins/skin_square.png"
+   }
+  ]
+ },
+ "sidebar": [
+  {
+   "kind": "day",
+   "label": "Today"
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-21.40.12.replay",
+   "open": true,
+   "tile": "place",
+   "place": 13,
+   "name": "Ranked BR ZB Solo",
+   "time": "18 min ago",
+   "kills": 5
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-21.18.40.replay",
+   "open": false,
+   "tile": "creative",
+   "place": null,
+   "name": "Box Fight Arena",
+   "time": "36 min ago",
+   "kills": 24
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-20.31.02.replay",
+   "open": false,
+   "tile": "creative",
+   "place": null,
+   "name": "Zone Wars Practice",
+   "time": "1 hour ago",
+   "kills": 6
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.12-19.52.55.replay",
+   "open": false,
+   "tile": "place",
+   "place": 27,
+   "name": "BR ZB Solo",
+   "time": "2 hours ago",
+   "kills": 3
+  },
+  {
+   "kind": "day",
+   "label": "Yesterday"
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.11-22.51.10.replay",
+   "open": false,
+   "tile": "win",
+   "place": 1,
+   "name": "BR ZB Duo",
+   "time": "11:15 PM",
+   "kills": 11
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.11-22.30.44.replay",
+   "open": false,
+   "tile": "creative",
+   "place": null,
+   "name": "Red vs Blue 4v4",
+   "time": "10:58 PM",
+   "kills": 10
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.11-22.02.19.replay",
+   "open": false,
+   "tile": "win",
+   "place": 1,
+   "name": "BR ZB Squad",
+   "time": "10:31 PM",
+   "kills": 16
+  },
+  {
+   "kind": "day",
+   "label": "Dec 9"
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.09-19.21.07.replay",
+   "open": false,
+   "tile": "place",
+   "place": 4,
+   "name": "Ranked Reload ZB Duo",
+   "time": "7:45 PM",
+   "kills": 8
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.09-19.08.33.replay",
+   "open": false,
+   "tile": "place",
+   "place": 11,
+   "name": "Ranked Reload ZB Duo",
+   "time": "7:31 PM",
+   "kills": 3
+  },
+  {
+   "kind": "match",
+   "id": "UnsavedReplay-2026.12.09-18.57.01.replay",
+   "open": false,
+   "tile": "place",
+   "place": 7,
+   "name": "Ranked Reload ZB Duo",
+   "time": "7:20 PM",
+   "kills": 1
+  }
+ ]
+}
